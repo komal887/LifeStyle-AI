@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lifestyle AI - Your Personal Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/dashboard.css">
+    </head>
+
+<body>
+
+    
+    <!-- Flash Messages -->
+<% if (success_msg && success_msg.length > 0) { %>
+    <div class="flash-message flash-success">
+        <ul>
+            <% success_msg.forEach(function(msg) { %>
+                <li><%= msg %></li>
+            <% }) %>
+        </ul>
+    </div>
+<% } %>
+
+<% if (error_msg && error_msg.length > 0) { %>
+    <div class="flash-message flash-error">
+        <ul>
+            <% error_msg.forEach(function(msg) { %>
+                <li><%= msg %></li>
+            <% }) %>
+        </ul>
+    </div>
+<% } %>
+
+
+    <!-- Background decoration -->
+    <div class="bg-decoration">
+        <div class="decoration-circle circle-1"></div>
+        <div class="decoration-circle circle-2"></div>
+        <div class="decoration-circle circle-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Main Chat Card -->
+        <div class="chat-card">
+            <!-- Header -->
+            <div class="chat-header">
+                <div class="header-left">
+                    <div class="logo">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a10 10 0 0 0-9.84 8.21c.21 4.5 4 8.04 8.84 9.42a1 1 0 0 0 .5 0c4.84-1.38 8.63-4.92 8.84-9.42A10 10 0 0 0 12 2z"></path>
+                            <path d="M12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="brand-info">
+                        <h1 class="brand-name"><%= brandName || "Lifestyle AI" %></h1>
+                        <p class="brand-subtitle"><%= brandSubtitle || "Your Personal Assistant" %></p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="history-btn" id="chatHistoryBtn" title="Chat History">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"/>
+                        </svg>
+                    </button>
+                    <button class="history-btn" id="historyBtn" title="Reminder History">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12,6 12,12 16,14"/>
+                        </svg>
+                    </button>
+                    <div class="profile-icon" id="profileIcon">
+                        <svg class="profile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Care Mode Toggle -->
+            <div class="flex flex-col items-center py-2 px-6">
+                <div class="care-mode-toggle" id="careModeToggle">
+                    <button class="toggle-btn active" data-mode="general">General Care</button>
+                    <button class="toggle-btn" data-mode="personalized">Personalized Care</button>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div class="chat-messages" id="chatMessages">
+                <% if (messages && messages.length > 0) { %>
+                    <% messages.forEach(function(msg){ %>
+                        <div class="message <%= msg.sender %>">
+                            <div class="message-content">
+                                <p><%= msg.text %></p>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <div class="welcome-message">
+                        <div class="bot-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/>
+                                <path d="M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <div class="message-content">
+                            <h3>Welcome to <%= brandName || "Lifestyle AI" %></h3>
+                            <p>I'm your AI assistant. How can I assist you today?</p>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-area">
+                <div class="input-container">
+                    <input type="text" id="messageInput" placeholder="Type your message here..." autocomplete="off"/>
+                    <button type="button" id="sendButton" class="send-button">
+                        <svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22,2 15,22 11,13 2,9 22,2"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="quick-actions" id="quickActions">
+                    <% if (quickActions) { %>
+                        <% quickActions.forEach(function(action){ %>
+                            <button class="quick-action-btn"><%= action %></button>
+                        <% }) %>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call Schedule Modal -->
+    <div class="modal-overlay" id="callModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                </div>
+                <h2 class="modal-title">Schedule Reminder</h2>
+            </div>
+            
+            <form id="callScheduleForm">
+                <div class="form-group">
+                    <label class="form-label" for="reminderType">Reminder Type</label>
+                    <div class="reminder-type-group">
+                        <div class="reminder-type-option">
+                            <input type="radio" name="reminderType" id="typeCall" value="call" checked>
+                            <label for="typeCall">Call</label>
+                        </div>
+                        <div class="reminder-type-option">
+                            <input type="radio" name="reminderType" id="typeSMS" value="sms">
+                            <label for="typeSMS">SMS</label>
+                        </div>
+                        <div class="reminder-type-option">
+                            <input type="radio" name="reminderType" id="typeWhatsApp" value="whatsapp">
+                            <label for="typeWhatsApp">WhatsApp</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phoneNumber">Phone Number</label>
+                    <input type="tel" id="phoneNumber" class="form-input" placeholder="+91 9876543210" required/>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="scheduledTime">Reminder Time</label>
+                    <input type="datetime-local" id="scheduledTime" class="form-input" required/>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="patientName">Your Name</label>
+                    <input type="text" id="patientName" class="form-input" placeholder="Enter your name" required/>
+                </div>
+            </form>
+            
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="cancelCall">Cancel</button>
+                <button type="button" class="btn btn-primary" id="scheduleCall">Schedule Reminder</button>
+            </div>
+        </div>
+    </div>
+    
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+        <script src="dashboard.js"></script>
+        <script>
+    document.getElementById("profileIcon").addEventListener("click", function() {
+        window.location.href = "/myprofile";
+    });
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Setup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/UserProfile.css">
+</head>
+<body>
+     <% var formData = typeof formData !== "undefined" ? formData : {}; %>
+
+
+    <!-- Flash Messages -->
+<% if (success_msg && success_msg.length > 0) { %>
+  <div class="bg-green-100 text-green-700 p-2 rounded mb-4">
+    <%= success_msg[0] %>
+  </div>
+<% } %>
+
+<% if (error_msg && error_msg.length > 0) { %>
+  <div class="bg-red-100 text-red-700 p-2 rounded mb-4">
+    <%= error_msg[0] %>
+  </div>
+<% } %>
+
+
+    <div class="container">
+        <div class="header">
+            <h1>Profile Setup</h1>
+            <p>Complete your profile to get personalized wellness plans.</p>
+        </div>
+        
+        <form id="profile-setup-form" action="/profile" method="POST">
+            <!-- Personal Information Card -->
+            <div class="card">
+                <h2>Personal Information</h2>
+                <p class="text-sm text-gray-500 mb-4">This information will be used to personalize your experience.</p>
+                <div class="grid-container personal-info">
+                  <div class="input-group">
+  <label for="first-name">First Name</label>
+  <input type="text" id="first-name" name="firstName" placeholder="John" value="<%= formData.firstName || '' %>" required>
+  <% if (errors.firstName) { %>
+    <p class="text-red-600 text-sm"><%= errors.firstName %></p>
+  <% } %>
+</div>
+
+<div class="input-group">
+  <label for="last-name">Last Name</label>
+  <input type="text" id="last-name" name="lastName" placeholder="Doe" value="<%= formData.lastName || '' %>" required>
+  <% if (errors.lastName) { %>
+    <p class="text-red-600 text-sm"><%= errors.lastName %></p>
+  <% } %>
+</div>
+
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="john.doe@example.com" value="<%= formData && formData.email ? formData.email : '' %>" required>
+                                               <% if (errors && errors.email) { %>
+  <p class="text-red-600 text-sm"><%= errors.email %></p>
+<% } %>
+
+                    </div>
+
+                    <div class="input-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+1 234 567 890" value="<%= formData && formData.phone ? formData.phone : '' %>" required>
+                    </div>
+
+<div class="input-group">
+  <label for="dob">Date of birth</label>
+  <input type="date" id="dob" name="dob" value="<%= formData.dob instanceof Date ? formData.dob.toISOString().split('T')[0] : formData.dob || '' %>" required>
+  <% if (errors.dob) { %>
+    <p class="text-red-600 text-sm"><%= errors.dob %></p>
+  <% } %>
+</div>
+
+
+                    
+                    <div class="input-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select your gender</option>
+                            <option value="male" <%= formData && formData.gender === 'male' ? 'selected' : '' %>>Male</option>
+                            <option value="female" <%= formData && formData.gender === 'female' ? 'selected' : '' %>>Female</option>
+                            <option value="other" <%= formData && formData.gender === 'other' ? 'selected' : '' %>>Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medical Information Card -->
+            <div class="card">
+                <h2>Medical Information</h2>
+                <div class="grid-container medical-info">
+                    <div class="input-group">
+                        <label for="blood-type">Blood Type</label>
+                        <select id="blood-type" name="bloodType">
+                            <option value="">Select</option>
+                            <option value="A+" <%= formData && formData.bloodType === 'A+' ? 'selected' : '' %>>A+</option>
+                            <option value="A-" <%= formData && formData.bloodType === 'A-' ? 'selected' : '' %>>A-</option>
+                            <option value="B+" <%= formData && formData.bloodType === 'B+' ? 'selected' : '' %>>B+</option>
+                            <option value="B-" <%= formData && formData.bloodType === 'B-' ? 'selected' : '' %>>B-</option>
+                            <option value="O+" <%= formData && formData.bloodType === 'O+' ? 'selected' : '' %>>O+</option>
+                            <option value="O-" <%= formData && formData.bloodType === 'O-' ? 'selected' : '' %>>O-</option>
+                            <option value="AB+" <%= formData && formData.bloodType === 'AB+' ? 'selected' : '' %>>AB+</option>
+                            <option value="AB-" <%= formData && formData.bloodType === 'AB-' ? 'selected' : '' %>>AB-</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" name="height" placeholder="0" value="<%= formData && formData.height ? formData.height : '' %>">
+                    </div>
+                    <div class="input-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" name="weight" placeholder="0" value="<%= formData && formData.weight ? formData.weight : '' %>">
+                    </div>
+                    <div class="input-group col-span-2">
+                        <label for="allergies">Allergies</label>
+                        <textarea id="allergies" name="allergies" rows="2" placeholder="e.g., Peanuts, Pollen"><%= formData && formData.allergies ? formData.allergies : '' %></textarea>
+                    </div>
+                    <div class="input-group col-span-2">
+                        <label for="medications">Current Medications</label>
+                        <textarea id="medications" name="medications" rows="2" placeholder="e.g., Aspirin 81mg daily"><%= formData && formData.medications ? formData.medications : '' %></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Contact Card -->
+            <div class="card">
+                <h2>Emergency Contact</h2>
+                <div class="grid-container emergency-contact">
+                    <div class="input-group">
+                        <label for="ec-full-name">Full Name</label>
+                        <input type="text" id="ec-full-name" name="ecFullName" placeholder="Jane Doe" value="<%= formData && formData.ecFullName ? formData.ecFullName : '' %>" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="ec-relationship">Relationship</label>
+                        <select id="ec-relationship" name="ecRelationship" required>
+                            <option value="">Select Relationship</option>
+                            <option value="spouse" <%= formData && formData.ecRelationship === 'spouse' ? 'selected' : '' %>>Spouse</option>
+                            <option value="parent" <%= formData && formData.ecRelationship === 'parent' ? 'selected' : '' %>>Parent</option>
+                            <option value="child" <%= formData && formData.ecRelationship === 'child' ? 'selected' : '' %>>Child</option>
+                            <option value="sibling" <%= formData && formData.ecRelationship === 'sibling' ? 'selected' : '' %>>Sibling</option>
+                            <option value="friend" <%= formData && formData.ecRelationship === 'friend' ? 'selected' : '' %>>Friend</option>
+                            <option value="other" <%= formData && formData.ecRelationship === 'other' ? 'selected' : '' %>>Other</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="ec-phone">Phone</label>
+                        <input type="tel" id="ec-phone" name="ecPhone" placeholder="+1 987 654 321" value="<%= formData && formData.ecPhone ? formData.ecPhone : '' %>" required>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="save-btn">Save and Continue</button>
+        </form>
+        
+    </div>
+
+   <!--- <script src="/UserProfile.js"></script>-->
+</body>
+</html>

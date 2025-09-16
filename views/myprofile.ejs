@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="/myprofile.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div class="profile-container">
+    <header class="header">
+      <a href="/dashboard" class="back-link">
+        <i class="fa-solid fa-arrow-left mr-2"></i> Back to Chat
+      </a>
+      <div class="header-title">
+        <h1>MediTrack+ Profile</h1>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- Flash Messages -->
+      <% if (error_msg && error_msg.length > 0) { %>
+        <div class="mb-4 p-3 rounded bg-red-100 text-red-700">
+          <ul class="list-disc pl-5">
+            <% error_msg.forEach(function(msg) { %>
+              <li><%= msg %></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+        <br>
+          <h2 style="font-size:larger;"><b>Personal Information</b></h1><br>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="first-name">First Name</label>
+              <input type="text" id="first-name" name="firstName" placeholder="Enter your first name" value="<%= formData ? formData.firstName : '' %>" />
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last Name</label>
+              <input type="text" id="last-name" name="lastName" placeholder="Enter your last name" value="<%= formData ? formData.lastName : '' %>" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="john.doe@example.com" value="<%= formData ? formData.email : '' %>" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 234 567 890" value="<%= formData ? formData.phone : '' %>" />
+            </div>
+            <div class="form-group">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" name="dob" value="<%= formData && formData.dob ? new Date(formData.dob).toISOString().split('T')[0] : '' %>"
+ />
+            </div>
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender">
+                <option value="" <%= formData && !formData.gender ? "selected" : "" %>>Select your gender</option>
+                <option value="male" <%= formData && formData.gender === "male" ? "selected" : "" %>>Male</option>
+                <option value="female" <%= formData && formData.gender === "female" ? "selected" : "" %>>Female</option>
+                <option value="other" <%= formData && formData.gender === "other" ? "selected" : "" %>>Other</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <hr class="my-8 border-t border-gray-200" />
+
+        <!-- Medical Info Section -->
+        <section class="form-section medical-info">
+          <h2>Medical Information</h2>
+          <p>This information will be used to create personalized health plans.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="blood-type">Blood Type</label>
+              <select id="blood-type" name="bloodType">
+                <option value="" <%= formData && !formData.bloodType ? "selected" : "" %>>Select</option>
+                <option value="a+" <%= formData && formData.bloodType==="a+" ? "selected" : "" %>>A+</option>
+                <option value="a-" <%= formData && formData.bloodType==="a-" ? "selected" : "" %>>A-</option>
+                <option value="b+" <%= formData && formData.bloodType==="b+" ? "selected" : "" %>>B+</option>
+                <option value="b-" <%= formData && formData.bloodType==="b-" ? "selected" : "" %>>B-</option>
+                <option value="o+" <%= formData && formData.bloodType==="o+" ? "selected" : "" %>>O+</option>
+                <option value="o-" <%= formData && formData.bloodType==="o-" ? "selected" : "" %>>O-</option>
+                <option value="ab+" <%= formData && formData.bloodType==="ab+" ? "selected" : "" %>>AB+</option>
+                <option value="ab-" <%= formData && formData.bloodType==="ab-" ? "selected" : "" %>>AB-</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="height">Height (cm)</label>
+              <input type="number" id="height" name="height" placeholder="e.g., 170" value="<%= formData ? formData.height : '' %>" />
+            </div>
+            <div class="form-group">
+              <label for="weight">Weight (kg)</label>
+              <input type="number" id="weight" name="weight" placeholder="e.g., 70" value="<%= formData ? formData.weight : '' %>" />
+            </div>
+            <div class="form-group col-span-2">
+              <label for="allergies">Known Allergies</label>
+              <textarea id="allergies" name="allergies" placeholder="List any known allergies"><%= formData ? formData.allergies : '' %></textarea>
+            </div>
+            <div class="form-group col-span-2">
+              <label for="medications">Current Medications</label>
+              <textarea id="medications" name="medications" placeholder="List current medications with dosages"><%= formData ? formData.medications : '' %></textarea>
+            </div>
+          </div>
+        </section>
+
+        <hr class="my-8 border-t border-gray-200" />
+
+        <!-- Emergency Contact Section -->
+        <section class="form-section emergency-contact">
+          <h2>Emergency Contact</h2>
+          <p>In case of an emergency, we will use this information to contact your loved ones.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="contact-name">Full Name</label>
+              <input type="text" id="contact-name" name="ecFullName" placeholder="Emergency contact name" value="<%= formData ? formData.ecFullName : '' %>" />
+            </div>
+            <div class="form-group">
+              <label for="relationship">Relationship</label>
+              <select id="relationship" name="ecRelationship">
+                <option value="" <%= formData && !formData.ecRelationship ? "selected" : "" %>>Select relationship</option>
+                <option value="spouse" <%= formData && formData.ecRelationship==="spouse" ? "selected" : "" %>>Spouse</option>
+                <option value="parent" <%= formData && formData.ecRelationship==="parent" ? "selected" : "" %>>Parent</option>
+                <option value="child" <%= formData && formData.ecRelationship==="child" ? "selected" : "" %>>Child</option>
+                <option value="sibling" <%= formData && formData.ecRelationship==="sibling" ? "selected" : "" %>>Sibling</option>
+                <option value="friend" <%= formData && formData.ecRelationship==="friend" ? "selected" : "" %>>Friend</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contact-phone">Contact Phone</label>
+              <input type="tel" id="contact-phone" name="ecPhone" placeholder="+1 987 654 321" value="<%= formData ? formData.ecPhone : '' %>" />
+            </div>
+          </div>
+        </section>
+
+        <hr class="my-8 border-t border-gray-200" />
+
+        <!-- Privacy & Notifications Section -->
+        <section class="form-section privacy-notifications">
+          <h2>Privacy & Notifications</h2>
+          <p>Control your data sharing and notification preferences.</p>
+          <div class="privacy-toggle">
+            <p>Health Data Sharing</p>
+            <label class="toggle-switch">
+              <input type="checkbox" id="data-sharing" name="dataSharing" <%= formData && formData.dataSharing ? "checked" : "" %> />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="privacy-toggle">
+            <p>Medication Alerts</p>
+            <label class="toggle-switch">
+              <input type="checkbox" id="medication-alerts" name="medicationAlerts" <%= formData && formData.medicationAlerts ? "checked" : "" %> />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="privacy-toggle">
+            <p>Health Tips</p>
+            <label class="toggle-switch">
+              <input type="checkbox" id="health-tips" name="healthTips" <%= formData && formData.healthTips ? "checked" : "" %> />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Buttons -->
+        <div class="buttons-container">
+          <button type="button" class="btn btn-cancel" onclick="window.location='/dashboard'">Cancel</button>
+
+          <button type="submit" class="btn btn-save">Save Profile</button>
+        </div>
+      </form>
+
+      <hr class="my-8 border-t border-gray-200" />
+
+      <div class="info-box">
+        <i class="fa-solid fa-shield-halved"></i>
+        <p>Your health information is encrypted and securely stored. We comply with HIPAA regulations to protect your privacy.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
